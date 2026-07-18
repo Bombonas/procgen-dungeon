@@ -1,4 +1,4 @@
-const CellType = {
+export const CellType = {
     VOID: 255,
     WALL: 0,
     FLOOR: 1,
@@ -8,12 +8,14 @@ const CellType = {
 export class Grid {
     readonly width: number;
     readonly height: number;
+    readonly seed: number;
     private types: Uint8Array;
     private roomIds: Uint16Array;
 
-    constructor(width: number, height: number) {
+    constructor(width: number, height: number, seed: number) {
         this.width = width;
         this.height = height;
+        this.seed = seed;
         this.types = new Uint8Array(width * height).fill(CellType.VOID);
         this.roomIds = new Uint16Array(width * height);
     }   

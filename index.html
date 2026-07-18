@@ -7,7 +7,15 @@
     <title>procgen-dungeon</title>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <div id="debbug-buttons">
+        <input type="number" id="width" value="50" />
+        <input type="number" id="height" value="50" />
+        <input type="number" id="seed" value="7989526" />
+        <button id="generate" style="margin-top: 5px;">Random Walk (With seed)</button>
+        <button id="generate-random" style="margin-top: 5px;">Random Walk (Random seed)</button>
+      </div>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
