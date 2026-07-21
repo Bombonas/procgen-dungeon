@@ -5,7 +5,7 @@ import { randomWalk } from './algorithms/randomWalk';
 
 function generateDungeon(width: number, height: number, seed: number) {
     const grid = new Grid(width, height, seed);
-    randomWalk(grid, seed, 100);
+    randomWalk(grid, seed, 500);
     debugMap(grid);
 }
 
