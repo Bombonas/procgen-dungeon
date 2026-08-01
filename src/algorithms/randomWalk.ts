@@ -69,14 +69,8 @@ function setWalls(grid: Grid): void {
 }
 
 export function randomWalk(grid: Grid, seed: number, steps: number): void {
-    let dungeonPos: [number, number] = random(seed, 0, 1) === 1
-        ? [grid.width - 1, grid.height - 1]
-        : [0, 0];
-
-    const axis = random(seed + 1, 0, 1); // 0 = X, 1 = Y
-    const bound = axis === 0 ? grid.width - 1 : grid.height - 1;
-
-    dungeonPos[axis] = random(seed + 2, 1, bound-1);
+    let dungeonPos: [number, number] = [random(seed, 1, grid.width - 2), random(seed + 1, 1, grid.height - 2)];
+    grid.dungeonGate = dungeonPos;
 
     grid.setCellType(dungeonPos[0], dungeonPos[1], CellType.FLOOR);
 

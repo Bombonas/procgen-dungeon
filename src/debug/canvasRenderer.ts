@@ -1,4 +1,5 @@
 import { Grid, CellType } from '../generation/grid';
+import { connectivityCheck } from './connectivityCheck';
 
 function computeSize(containerW: number, containerH: number, grid: Grid): { w: number; h: number } {
     let w = containerW;
@@ -86,6 +87,15 @@ export function debugMap(grid: Grid): void {
         };
         
         render();
+
+        const statusEl = mapWindow.document.getElementById("status");
+        if (statusEl) {
+            const isConnected = connectivityCheck(grid);
+            statusEl.textContent = isConnected
+                ? "CONNECTED DUNGEON"
+                : "NOT CONNECTED DUNGEON";
+            statusEl.style.color = isConnected ? "#4caf50" : "#f44336";
+        }
 
         let resizeTimeout: number | undefined;
         mapWindow.addEventListener('resize', () => {
