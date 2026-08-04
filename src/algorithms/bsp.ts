@@ -32,13 +32,6 @@ function fillRoom(grid: Grid, rect: Rect): void {
   }
 }
 
-/*
-CORNERS
-    0: top left
-    1: top right
-    2: bottom right
-    3: bottom left
-*/
 export function bsp(grid: Grid, rect: Rect): void {
     if (!canSplit(rect)) {
         fillRoom(grid, rect);
