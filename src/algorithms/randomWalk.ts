@@ -3,7 +3,7 @@ import { CellType } from "../generation/grid";
 import { random } from "../generation/rng";
 
 
-function step(seed: number, x: number, y: number, grid: Grid): [number, number]{
+function step(x: number, y: number, grid: Grid): [number, number]{
     let emptyTiles: [number, number][] = [];
     let floorTiles: [number, number][] = [];
 
@@ -39,11 +39,11 @@ function step(seed: number, x: number, y: number, grid: Grid): [number, number]{
         return [-1, -1];
     }
     else if(emptyTiles.length === 0 && floorTiles.length > 0) {
-        const randomIndex = random(seed, 0, floorTiles.length - 1);
+        const randomIndex = random(0, floorTiles.length - 1);
         return floorTiles[randomIndex];
     }
     else{
-        const randomIndex = random(seed, 0, emptyTiles.length - 1);
+        const randomIndex = random(0, emptyTiles.length - 1);
         return emptyTiles[randomIndex];
     }
 }
@@ -68,14 +68,14 @@ function setWalls(grid: Grid): void {
     }
 }
 
-export function randomWalk(grid: Grid, seed: number, steps: number): void {
-    let dungeonPos: [number, number] = [random(seed, 1, grid.width - 2), random(seed + 1, 1, grid.height - 2)];
+export function randomWalk(grid: Grid, steps: number): void {
+    let dungeonPos: [number, number] = [random(1, grid.width - 2), random(1, grid.height - 2)];
     grid.dungeonGate = dungeonPos;
 
     grid.setCellType(dungeonPos[0], dungeonPos[1], CellType.FLOOR);
 
     for(let i = 0; i < steps; i++) {
-        const [newX, newY] = step(seed + i + 3, dungeonPos[0], dungeonPos[1], grid);
+        const [newX, newY] = step(dungeonPos[0], dungeonPos[1], grid);
         if(newX === -1 && newY === -1) {
             break;
         }

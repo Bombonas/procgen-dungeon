@@ -1,11 +1,15 @@
 import './style.css';
 import { Grid } from './generation/grid';
+import { initRandom } from './generation/rng';
 import { debugMap } from './debug/canvasRenderer';
 import { randomWalk } from './algorithms/randomWalk';
+import { bsp } from './algorithms/bsp';
 
 function generateDungeon(width: number, height: number, seed: number) {
+    initRandom(seed);
     const grid = new Grid(width, height, seed);
-    randomWalk(grid, seed, 500);
+    //randomWalk(grid, 1000);
+    bsp(grid, { x: 0, y: 0, w: width, h: height });
     debugMap(grid);
 }
 
