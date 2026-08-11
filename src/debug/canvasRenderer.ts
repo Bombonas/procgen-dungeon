@@ -37,7 +37,7 @@ function drawTiles(ctx: CanvasRenderingContext2D, w: number, h: number, grid: Gr
                 default:
                     ctx.fillStyle = "rgb(255, 0, 255)";
             }
-            // ctx.fillStyle = cellType === CellType.FLOOR ? "#ccc" : "#2a2929";
+  
             ctx.fillRect(x * cellW, y * cellH, cellW, cellH);
         }
     }
@@ -83,7 +83,7 @@ export function debugMap(grid: Grid): void {
             c.width = w;
             c.height = h;
             drawTiles(ctx, w, h, grid);
-            drawGrid(ctx, w, h, grid);
+            //drawGrid(ctx, w, h, grid);
         };
         
         render();
